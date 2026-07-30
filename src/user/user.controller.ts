@@ -1,0 +1,41 @@
+import { Request, Response } from "express";
+import { UserService } from "./user.service";
+
+const userService = new UserService();
+
+export class UserController {
+
+    getUsers = (req: Request, res: Response): void => {
+
+        const users = userService.getUsers();
+
+        res.status(200).json(users);
+    };
+
+    getUserById = (req: Request, res: Response): void => {
+
+        const id = Number(req.params.id);
+
+        const user = userService.getUserById(id);
+
+        if (!user) {
+            res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+            return;
+        }
+
+        res.status(200).json(user);
+    };
+
+    createUser = (req: Request, res: Response): void => {
+
+        const user = userService.createUser(req.body);
+
+        res.status(201).json({
+            success: true,
+            data: user
+        });
+    };
+}
