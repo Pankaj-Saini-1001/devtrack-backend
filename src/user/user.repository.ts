@@ -1,28 +1,41 @@
 import { CreateUserDto } from "./dto/create-user.dto";
-import { User } from "./model/user.model";
+import { UserModel } from "./user.model";
 
 export class UserRepository {
 
-    private users: User[] = [];
-    private currentId = 1;
-
-    findAll(): User[] {
-        return this.users;
+    async findAll() {
+        return await UserModel.find();
     }
 
-    findById(id: number): User | undefined {
-        return this.users.find(user => user.id === id);
+    async findById(id: string) {
+        return await UserModel.findById(id);
     }
 
-    create(createUserDto: CreateUserDto): User {
+    async create(createUserDto: CreateUserDto) {
 
-        const user: User = {
-            id: this.currentId++,
-            ...createUserDto
-        };
+        const user = await UserModel.create(createUserDto);
 
-        this.users.push(user);
+        if (!user) {
+            throw new Error("Failed to create user");
+        }
 
         return user;
+    }
+
+    async update(id: string, payload: Partial<CreateUserDto>) {
+
+        return await UserModel.findByIdAndUpdate(
+            id,
+            payload,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+    }
+
+    async delete(id: string) {
+
+        return await UserModel.findByIdAndDelete(id);
     }
 }

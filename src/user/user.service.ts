@@ -9,11 +9,12 @@ export class UserService {
         return this.userRepository.findAll();
     }
 
-    getUserById(id: number) {
+    getUserById(id: string) {
         return this.userRepository.findById(id);
     }
 
-    createUser(createUserDto: CreateUserDto) {
-        return this.userRepository.create(createUserDto);
+    async createUser(createUserDto: CreateUserDto) {
+
+        return await this.userRepository.create(createUserDto);
     }
 }

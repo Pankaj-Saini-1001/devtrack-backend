@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { UserService } from "./user.service";
+import { CreateUserDto } from "./dto/create-user.dto";
 
 const userService = new UserService();
 
@@ -14,7 +15,7 @@ export class UserController {
 
     getUserById = (req: Request, res: Response): void => {
 
-        const id = Number(req.params.id);
+        const id = String(req.params.id);
 
         const user = userService.getUserById(id);
 
@@ -29,13 +30,16 @@ export class UserController {
         res.status(200).json(user);
     };
 
-    createUser = (req: Request, res: Response): void => {
+    createUser = async (req: Request, res: Response): Promise<void> => {
 
-        const user = userService.createUser(req.body);
+            const createUserDto: CreateUserDto = req.body;
 
-        res.status(201).json({
-            success: true,
-            data: user
-        });
+            const user = await userService.createUser(createUserDto);
+
+            res.status(201).json({
+                success: true,
+                data: user
+            });
+
     };
 }
